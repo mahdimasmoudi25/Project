@@ -1,79 +1,869 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Car Sales</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pignon et chaîne — Présentation</title>
+    <style>
+      :root {
+        --bg: #0c1118;
+        --panel: #16212d;
+        --panel2: #1d2b39;
+        --text: #edf3f8;
+        --muted: #aab8c7;
+        --accent: #e5a83b;
+        --line: #304152;
+        --blue: #6db8d8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        font-family: Segoe UI, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      body {
+        line-height: 1.65;
+      }
+      .wrap {
+        width: min(1080px, 91%);
+        margin: auto;
+      }
+      header {
+        height: 70px;
+        border-bottom: 1px solid var(--line);
+        background: #0c1118ed;
+        display: flex;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        backdrop-filter: blur(10px);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .brand {
+        font-weight: 900;
+        letter-spacing: 0.09em;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .top-count {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      main {
+        min-height: calc(100vh - 150px);
+      }
+      .page {
+        display: none;
+        min-height: calc(100vh - 150px);
+        padding: 55px 0 40px;
+        animation: fade 0.3s ease;
+      }
+      .page.active {
+        display: block;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0.3;
+          transform: translateY(7px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .eyebrow,
+      .no {
+        font-size: 0.76rem;
+        color: var(--accent);
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(2.8rem, 7vw, 5.5rem);
+        line-height: 1.03;
+        letter-spacing: -0.05em;
+        margin: 18px 0;
+      }
+      h1 span,
+      h2 span {
+        color: var(--accent);
+      }
+      h2 {
+        font-size: clamp(2rem, 4.5vw, 3.3rem);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        margin: 10px 0 16px;
+      }
+      h3 {
+        margin: 0 0 8px;
+        font-size: 1.2rem;
+      }
+      .lead,
+      .intro {
+        font-size: 1.08rem;
+        color: var(--muted);
+        max-width: 760px;
+        margin: 0 0 28px;
+      }
+      .hero {
+        background: radial-gradient(
+            ellipse at 80% 15%,
+            #2b4051 0,
+            transparent 42%
+          ),
+          linear-gradient(145deg, #0c1118, #13202b);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: clamp(22px, 5vw, 52px);
+        margin-top: 15px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        align-items: center;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 21px;
+      }
+      .card p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .num {
+        font-size: 2rem;
+        color: var(--accent);
+        font-weight: 900;
+      }
+      .callout {
+        border-left: 3px solid var(--accent);
+        padding: 12px 17px;
+        background: #192735;
+        color: var(--muted);
+        border-radius: 0 8px 8px 0;
+        margin-top: 18px;
+      }
+      ul {
+        color: var(--muted);
+        padding-left: 21px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      .diagram {
+        width: 100%;
+        height: auto;
+        display: block;
+        background: #111b25;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+      }
+      .diagram text {
+        font-family: Arial, sans-serif;
+        fill: #edf3f8;
+        font-size: 14px;
+      }
+      .diagram .small {
+        font-size: 11px;
+        fill: #aab8c7;
+      }
+      .formula {
+        font-size: clamp(1.35rem, 3vw, 2rem);
+        font-weight: 900;
+        color: var(--accent);
+        background: #101923;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        text-align: center;
+        margin: 16px 0;
+      }
+      .calc {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .field label {
+        display: block;
+        color: var(--muted);
+        font-size: 0.87rem;
+        margin-bottom: 5px;
+      }
+      .field input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #405164;
+        background: #0e1720;
+        color: white;
+        border-radius: 7px;
+        font-size: 1rem;
+      }
+      .btn {
+        border: 0;
+        display: inline-block;
+        padding: 12px 19px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #17130c;
+        font-weight: 850;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .result {
+        margin-top: 14px;
+        padding: 15px;
+        background: #192735;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        color: var(--muted);
+      }
+      .result strong {
+        color: var(--accent);
+        font-size: 1.3rem;
+      }
+      .apps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .app {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        padding: 17px;
+        border-radius: 12px;
+        text-align: center;
+      }
+      .emoji {
+        font-size: 2rem;
+        display: block;
+      }
+      details {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 14px 17px;
+        margin: 10px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      details p {
+        color: var(--muted);
+        margin-bottom: 0;
+      }
+      .team {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin: 25px 0;
+      }
+      .member {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 17px;
+        text-align: center;
+      }
+      .member small {
+        display: block;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+      .pager {
+        position: sticky;
+        bottom: 0;
+        background: #0c1118ed;
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        z-index: 5;
+        backdrop-filter: blur(10px);
+      }
+      .pager-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .pager button {
+        min-width: 112px;
+      }
+      .pager button:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+      .dots {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1px solid #77899a;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+        min-width: 0;
+      }
+      .dot.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        transform: scale(1.2);
+      }
+      .note {
+        color: var(--muted);
+        font-size: 0.88rem;
+        text-align: center;
+      }
+      .thanks {
+        font-size: clamp(3rem, 8vw, 6rem);
+        font-weight: 950;
+        letter-spacing: -0.06em;
+        text-align: center;
+        margin: 20px 0;
+      }
+      .thanks span {
+        color: var(--accent);
+      }
+      @media (max-width: 720px) {
+        .grid,
+        .two {
+          grid-template-columns: 1fr;
+        }
+        .apps {
+          grid-template-columns: 1fr 1fr;
+        }
+        .team {
+          grid-template-columns: 1fr 1fr;
+        }
+        .page {
+          padding-top: 35px;
+        }
+        .pager button {
+          min-width: 88px;
+          padding: 10px;
+        }
+        .top-count {
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
     <header>
-        <div class="container">
-            <h1>Car Sales</h1>
-            <nav>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#cars">Cars</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
+      <div class="wrap nav">
+        <div class="brand">ATELIER <span>MÉCANIQUE</span></div>
+        <div class="top-count" id="topCount">PAGE 1 / 8</div>
+      </div>
     </header>
-
-    <section id="home" class="hero">
-        <div class="container">
-            <h2 style="color:black">Welcome to Car Sales</h2>
-            <p  style="color:black">Discover our premium selection of cars.</p>
+    <main>
+      <section class="page active" data-title="Introduction">
+        <div class="wrap">
+          <div class="hero">
+            <div class="eyebrow">Le guide essentiel · Génie mécanique</div>
+            <h1>Le pignon <span>et la chaîne,</span><br />en mouvement.</h1>
+            <p class="lead">
+              Comprendre comment une chaîne et deux roues dentées transmettent
+              un mouvement de rotation, découvrir les composants du système et
+              calculer son rapport de transmission.
+            </p>
+            <svg
+              class="diagram"
+              viewBox="0 0 900 280"
+              role="img"
+              aria-label="Schéma d'un système pignon et chaîne"
+            >
+              <path
+                d="M250 65H650 A85 85 0 0 1 650 235 H250 A85 85 0 0 1 250 65Z"
+                fill="none"
+                stroke="#e5a83b"
+                stroke-width="12"
+                stroke-dasharray="15 5"
+              />
+              <circle
+                cx="250"
+                cy="150"
+                r="78"
+                fill="#253747"
+                stroke="#6db8d8"
+                stroke-width="5"
+              />
+              <circle
+                cx="650"
+                cy="150"
+                r="48"
+                fill="#253747"
+                stroke="#6db8d8"
+                stroke-width="5"
+              />
+              <circle cx="250" cy="150" r="13" fill="#e5a83b" />
+              <circle cx="650" cy="150" r="10" fill="#e5a83b" />
+              <g stroke="#6db8d8" stroke-width="9" stroke-linecap="round">
+                <path
+                  d="M250 64v18M250 218v18M172 150h18M310 150h18M195 95l13 13M292 192l13 13M195 205l13-13M292 108l13-13"
+                />
+                <path d="M650 94v12M650 194v12M594 150h12M694 150h12" />
+              </g>
+              <g class="small">
+                <text x="180" y="30">Pignon menant</text>
+                <text x="610" y="30">Pignon mené</text>
+                <text x="425" y="48">Chaîne</text>
+                <text x="390" y="270">Transmission du mouvement</text>
+              </g>
+            </svg>
+            <p class="note">Un parcours en 8 pages · Cours de technologie</p>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <section id="about" class="section">
-        <div class="container">
-            <h2>About Us</h2>
-            <p>We specialize in selling top-quality cars from leading manufacturers. Our mission is to provide exceptional service and premium vehicles to our customers.</p>
+      <section class="page" data-title="Définition">
+        <div class="wrap">
+          <div class="no">01 · COMPRENDRE</div>
+          <h2>Qu'est-ce qu'un système <span>pignon et chaîne</span> ?</h2>
+          <p class="intro">
+            C'est un mécanisme qui transmet un mouvement de rotation entre deux
+            arbres parallèles et éloignés. Il est composé principalement de deux
+            pignons reliés par une chaîne.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <div class="num">01</div>
+              <h3>Le pignon menant</h3>
+              <p>
+                Il reçoit le mouvement de rotation provenant du moteur ou de
+                l'utilisateur et entraîne la chaîne.
+              </p>
+            </article>
+            <article class="card">
+              <div class="num">02</div>
+              <h3>La chaîne</h3>
+              <p>
+                Elle relie les deux pignons. Ses maillons s'accrochent aux dents
+                pour transmettre le mouvement.
+              </p>
+            </article>
+            <article class="card">
+              <div class="num">03</div>
+              <h3>Le pignon mené</h3>
+              <p>
+                Il est entraîné par la chaîne et transmet le mouvement à l'arbre
+                de sortie.
+              </p>
+            </article>
+          </div>
+          <div class="callout">
+            À retenir : la chaîne permet de transmettre une rotation à distance,
+            sans glissement important.
+          </div>
         </div>
-    </section>
+      </section>
 
-    <section id="cars" class="section">
-        <div class="container">
-            <h2>Explore Our Cars</h2>
-            <div class="car-list" id="car-list">
-                <!-- Car listings will be dynamically added here -->
+      <section class="page" data-title="Fonctionnement">
+        <div class="wrap">
+          <div class="no">02 · FONCTIONNEMENT</div>
+          <h2>Comment fonctionne <span>la transmission</span> ?</h2>
+          <div class="two">
+            <div>
+              <p class="intro">
+                Le pignon menant tourne et entraîne la chaîne. La chaîne se
+                déplace et fait tourner le pignon mené.
+              </p>
+              <ul>
+                <li>Le pignon menant reçoit le mouvement.</li>
+                <li>Les dents entraînent les maillons de la chaîne.</li>
+                <li>La chaîne tire le pignon mené.</li>
+                <li>
+                  Le pignon mené transmet le mouvement à l'arbre de sortie.
+                </li>
+              </ul>
+              <div class="callout">
+                Les deux pignons tournent dans le même sens lorsque la chaîne
+                n'est pas croisée.
+              </div>
             </div>
-        </div>
-    </section>
-
-    <section id="contact" class="section">
-        <div class="container">
-            <h2>Contact Us</h2>
-            <p>If you have any questions or inquiries, please feel free to contact us using the form below.</p>
-            <form id="contact-form">
-                <input type="text" placeholder="Your Name" required>
-                <input type="email" placeholder="Your Email" required>
-                <textarea placeholder="Your Message" rows="4" required></textarea>
-                <button type="submit">Send Message</button>
-            </form>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Car Sales. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- Modal for displaying individual car details -->
-    <div id="modal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <div id="modal-body">
-                <!-- Car details will be dynamically added here -->
+            <div class="card">
+              <svg
+                class="diagram"
+                viewBox="0 0 520 300"
+                role="img"
+                aria-label="Schéma de fonctionnement"
+              >
+                <path
+                  d="M120 65H400 A65 65 0 0 1 400 195H120 A65 65 0 0 1 120 65Z"
+                  fill="none"
+                  stroke="#e5a83b"
+                  stroke-width="9"
+                  stroke-dasharray="12 5"
+                />
+                <circle
+                  cx="120"
+                  cy="130"
+                  r="65"
+                  fill="#253747"
+                  stroke="#6db8d8"
+                  stroke-width="5"
+                />
+                <circle
+                  cx="400"
+                  cy="130"
+                  r="42"
+                  fill="#253747"
+                  stroke="#6db8d8"
+                  stroke-width="5"
+                />
+                <circle cx="120" cy="130" r="9" fill="#e5a83b" />
+                <circle cx="400" cy="130" r="8" fill="#e5a83b" />
+                <text x="70" y="235">Pignon menant</text>
+                <text x="350" y="235">Pignon mené</text>
+                <text x="220" y="35" class="small">Chaîne</text>
+              </svg>
             </div>
-            <button id="addToCartBtn">Add to Cart</button>
+          </div>
         </div>
+      </section>
+
+      <section class="page" data-title="Composants">
+        <div class="wrap">
+          <div class="no">03 · IDENTIFIER</div>
+          <h2>Les composants <span>du mécanisme</span>.</h2>
+          <p class="intro">
+            Chaque élément joue un rôle important pour assurer une transmission
+            régulière et fiable.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <h3>Les maillons</h3>
+              <p>
+                Les maillons intérieurs et extérieurs s'articulent entre eux
+                pour former la chaîne.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Les axes et rouleaux</h3>
+              <p>
+                Ils permettent l'articulation de la chaîne et facilitent le
+                contact avec les dents du pignon.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Les dents du pignon</h3>
+              <p>
+                Elles sont adaptées au pas de la chaîne pour assurer un bon
+                engrènement.
+              </p>
+            </article>
+          </div>
+          <div class="two" style="margin-top: 22px">
+            <div class="card">
+              <h3>La lubrification</h3>
+              <p>
+                Elle réduit les frottements entre les pièces et limite l'usure
+                de la chaîne.
+              </p>
+            </div>
+            <div class="card">
+              <h3>La tension</h3>
+              <p>
+                Une tension correcte évite que la chaîne soit trop lâche ou trop
+                tendue.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-title="Caractéristiques">
+        <div class="wrap">
+          <div class="no">04 · CARACTÉRISTIQUES</div>
+          <h2>Les caractéristiques <span>de la chaîne</span>.</h2>
+          <div class="two">
+            <div>
+              <p class="intro">
+                Pour choisir une chaîne compatible avec les pignons, il faut
+                tenir compte de plusieurs caractéristiques mécaniques.
+              </p>
+              <ul>
+                <li>
+                  <b>Le pas :</b> distance entre deux axes successifs des
+                  maillons.
+                </li>
+                <li>
+                  <b>La largeur :</b> elle doit être compatible avec les
+                  pignons.
+                </li>
+                <li>
+                  <b>Le nombre de dents :</b> il influence le rapport de
+                  transmission.
+                </li>
+                <li>
+                  <b>Le matériau :</b> l'acier est souvent utilisé pour sa
+                  résistance.
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Les matériaux utilisés</h3>
+              <p><b>Acier :</b> résistant et adapté aux efforts mécaniques.</p>
+              <p style="margin-top: 12px">
+                <b>Acier traité :</b> améliore la résistance à l'usure dans
+                certaines applications.
+              </p>
+              <p style="margin-top: 12px">
+                <b>Revêtements :</b> peuvent améliorer la protection contre la
+                corrosion selon l'environnement.
+              </p>
+            </div>
+          </div>
+          <div class="callout">
+            Le pas de la chaîne et la géométrie des dents doivent être
+            compatibles pour assurer un bon fonctionnement.
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-title="Calculs">
+        <div class="wrap">
+          <div class="no">05 · DIMENSIONNER</div>
+          <h2>Calculer le <span>rapport de transmission</span>.</h2>
+          <p class="intro">
+            Le rapport dépend du nombre de dents des deux pignons. Dans le cas
+            idéal, la vitesse est inversement proportionnelle au nombre de
+            dents.
+          </p>
+          <div class="formula">i = Z₂ / Z₁ = n₁ / n₂</div>
+          <div class="grid">
+            <article class="card">
+              <h3>Z₁</h3>
+              <p>Nombre de dents du pignon menant.</p>
+            </article>
+            <article class="card">
+              <h3>Z₂</h3>
+              <p>Nombre de dents du pignon mené.</p>
+            </article>
+            <article class="card">
+              <h3>n₁ et n₂</h3>
+              <p>Vitesses de rotation d'entrée et de sortie (tr/min).</p>
+            </article>
+          </div>
+          <div class="callout">
+            <b>Exemple :</b> Z₁ = 20 dents et Z₂ = 40 dents. Donc i = 40 / 20 =
+            2. Le pignon mené tourne deux fois moins vite.
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-title="Calculatrice">
+        <div class="wrap">
+          <div class="no">06 · APPLICATION</div>
+          <h2>Calculatrice <span>de transmission</span>.</h2>
+          <p class="intro">
+            Modifiez les valeurs pour calculer le rapport et estimer la vitesse
+            de rotation du pignon mené.
+          </p>
+          <div class="card">
+            <div class="calc">
+              <div class="field">
+                <label for="z1">Dents du pignon menant (Z₁)</label
+                ><input id="z1" type="number" min="1" value="20" />
+              </div>
+              <div class="field">
+                <label for="z2">Dents du pignon mené (Z₂)</label
+                ><input id="z2" type="number" min="1" value="40" />
+              </div>
+              <div class="field" style="grid-column: 1/-1">
+                <label for="n1">Vitesse d'entrée (tr/min)</label
+                ><input id="n1" type="number" min="0" value="1200" />
+              </div>
+            </div>
+            <button class="btn" style="margin-top: 16px" onclick="calculate()">
+              Calculer →
+            </button>
+            <div class="result" id="result" aria-live="polite">
+              Rapport i : <strong>2</strong><br />Vitesse de sortie :
+              <strong>600 tr/min</strong>
+            </div>
+          </div>
+          <div class="callout">
+            Astuce : si le pignon mené possède plus de dents, sa vitesse de
+            rotation est plus faible.
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-title="Applications et conclusion">
+        <div class="wrap">
+          <div class="no">07 · UTILISATIONS ET BILAN</div>
+          <h2>Où utilise-t-on <span>ce système</span> ?</h2>
+          <div class="apps">
+            <div class="app">
+              <span class="emoji">🚲</span><b>Vélo</b>
+              <p class="note">Transmission du pédalage.</p>
+            </div>
+            <div class="app">
+              <span class="emoji">🏍️</span><b>Moto</b>
+              <p class="note">Entraînement de la roue arrière.</p>
+            </div>
+            <div class="app">
+              <span class="emoji">🏭</span><b>Machines</b>
+              <p class="note">Transmission industrielle.</p>
+            </div>
+            <div class="app">
+              <span class="emoji">⚙️</span><b>Convoyeurs</b>
+              <p class="note">Déplacement de produits.</p>
+            </div>
+          </div>
+          <div class="two" style="margin-top: 22px">
+            <div class="card">
+              <h3>Avantages</h3>
+              <ul>
+                <li>Peu de glissement.</li>
+                <li>Bon rendement avec un entretien adapté.</li>
+                <li>Transmission entre arbres éloignés.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Limites et entretien</h3>
+              <ul>
+                <li>Usure progressive de la chaîne.</li>
+                <li>Alignement et tension à contrôler.</li>
+                <li>Lubrification nécessaire.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            Conclusion : le système pignon et chaîne est une solution simple et
+            efficace pour transmettre un mouvement de rotation dans de nombreux
+            mécanismes.
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-title="Questions et équipe">
+        <div class="wrap">
+          <div class="no">08 · POUR ALLER PLUS LOIN</div>
+          <h2>Vérifiez <span>vos connaissances</span>.</h2>
+          <details>
+            <summary>Quel élément relie les deux pignons ?</summary>
+            <p>La chaîne, composée de maillons articulés.</p>
+          </details>
+          <details>
+            <summary>Si Z₁ = 15 et Z₂ = 45, quel est le rapport i ?</summary>
+            <p>i = 45 / 15 = 3. Le pignon mené tourne trois fois moins vite.</p>
+          </details>
+          <details>
+            <summary>Citez deux applications du système.</summary>
+            <p>
+              Le vélo et la moto. On le trouve aussi dans les machines
+              industrielles et les convoyeurs.
+            </p>
+          </details>
+          <div class="thanks">Merci <span>!</span></div>
+          <p class="note">Présentation réalisée par</p>
+          <div class="team">
+            <div class="member"><small>01</small><b>Masmoudi Mahdi</b></div>
+            <div class="member"><small>02</small><b>Moemen Farrah</b></div>
+            <div class="member"><small>03</small><b>Yassine Dhawadi</b></div>
+            <div class="member"><small>04</small><b>Med Mahdi Ganouni</b></div>
+          </div>
+          <p class="note">Projet de technologie · Pignon et chaîne</p>
+        </div>
+      </section>
+    </main>
+    <div class="pager">
+      <div class="wrap pager-inner">
+        <button class="btn" id="prev" onclick="move(-1)">← Précédent</button>
+        <div
+          class="dots"
+          id="dots"
+          aria-label="Navigation entre les pages"
+        ></div>
+        <button class="btn" id="next" onclick="move(1)">Suivant →</button>
+      </div>
     </div>
-
-    <script src="index.js"></script>
-</body>
+    <script>
+      const pages = [...document.querySelectorAll(".page")];
+      let current = 0;
+      const dots = document.getElementById("dots");
+      pages.forEach((p, i) => {
+        const b = document.createElement("button");
+        b.className = "dot" + (i === 0 ? " active" : "");
+        b.title = "Page " + (i + 1) + " : " + p.dataset.title;
+        b.setAttribute("aria-label", b.title);
+        b.onclick = () => show(i);
+        dots.appendChild(b);
+      });
+      function show(i) {
+        current = Math.max(0, Math.min(pages.length - 1, i));
+        pages.forEach((p, j) => p.classList.toggle("active", j === current));
+        [...dots.children].forEach((d, j) =>
+          d.classList.toggle("active", j === current)
+        );
+        document.getElementById("topCount").textContent =
+          "PAGE " + (current + 1) + " / " + pages.length;
+        document.getElementById("prev").disabled = current === 0;
+        document.getElementById("next").disabled = current === pages.length - 1;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function move(d) {
+        show(current + d);
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") move(1);
+        if (e.key === "ArrowLeft") move(-1);
+      });
+      function calculate() {
+        const z1 = Number(document.getElementById("z1").value),
+          z2 = Number(document.getElementById("z2").value),
+          n1 = Number(document.getElementById("n1").value),
+          out = document.getElementById("result");
+        if (
+          !Number.isFinite(z1) ||
+          !Number.isFinite(z2) ||
+          !Number.isFinite(n1) ||
+          z1 <= 0 ||
+          z2 <= 0 ||
+          n1 < 0
+        ) {
+          out.textContent =
+            "Veuillez entrer des valeurs valides (dents > 0 et vitesse ≥ 0).";
+          return;
+        }
+        const i = z2 / z1,
+          n2 = n1 / i;
+        out.innerHTML =
+          "Rapport i : <strong>" +
+          i.toFixed(2) +
+          "</strong><br>Vitesse de sortie : <strong>" +
+          n2.toFixed(2) +
+          " tr/min</strong>";
+      }
+      show(0);
+    </script>
+  </body>
 </html>
